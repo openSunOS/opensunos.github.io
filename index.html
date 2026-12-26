@@ -3,90 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenSun — an independent operating system built on illumos</title>
-<meta name="description" content="OpenSun is an independent, open source operating system built on the illumos kernel and userland. Not a Linux distribution.">
+<title>OpenSun</title>
+<meta name="description" content="OpenSun is an operating system built from illumos source.">
 <link rel="icon" href="icon-512.png" sizes="512x512">
 <link rel="icon" href="favicon.png" sizes="32x32">
-<meta property="og:title" content="OpenSun">
-<meta property="og:description" content="An independent operating system built on illumos.">
-<meta property="og:image" content="icon-512.png">
 <style>
-  :root {
-    --bg: #0a0302; --panel: #160604; --line: #3a1206; --text: #f3e6dc; --dim: #b49a8a;
-    --fire1: #ffd54a; --fire2: #ff8a00; --fire3: #ff3d00; --fire4: #b71c00;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
-    margin: 0; background: radial-gradient(ellipse at 50% 120%, #3a0d02 0%, var(--bg) 60%) fixed;
-    color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh;
+    margin: 0 auto; max-width: 46rem; padding: 2rem 1.25rem 4rem;
+    background: #110805; color: #e8dccf;
+    font: 16px/1.55 "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
   }
-  #embers { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  main, header, footer, nav { position: relative; z-index: 1; }
-  a { color: var(--fire2); }
-  a:hover { color: var(--fire1); }
-  nav {
-    display: flex; align-items: center; gap: 1.5rem; padding: 1rem clamp(1rem, 5vw, 4rem);
-    border-bottom: 1px solid var(--line); background: rgba(10,3,2,.7); backdrop-filter: blur(6px);
-    position: sticky; top: 0;
-  }
-  nav .brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; color: var(--text); text-decoration: none; margin-right: auto; }
-  nav .brand img { width: 32px; height: 32px; }
-  nav a { text-decoration: none; color: var(--dim); }
-  nav a:hover { color: var(--fire1); }
-  header { text-align: center; padding: clamp(3rem, 9vw, 7rem) 1rem 3rem; }
+  a { color: #ff8c2a; }
+  a:visited { color: #d9732a; }
+  a:hover { color: #ffc14d; }
   .logo {
-    display: inline-block; margin: 0; text-align: left;
-    font: 700 clamp(5px, 1.35vw, 15px)/1.15 ui-monospace, "DejaVu Sans Mono", Menlo, monospace;
-    background: linear-gradient(0deg, var(--fire4), var(--fire3) 30%, var(--fire2) 60%, var(--fire1));
-    background-size: 100% 300%; -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: burn 4s ease-in-out infinite alternate; filter: drop-shadow(0 0 18px rgba(255,90,0,.35));
+    margin: 1rem 0 .5rem; overflow-x: auto;
+    font: bold clamp(6px, 1.6vw, 13px)/1.15 "DejaVu Sans Mono", ui-monospace, monospace;
+    background: linear-gradient(180deg, #ffd24a 0%, #ff8a00 45%, #ff3b00 75%, #a81a00 100%);
+    background-size: 100% 220%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: flicker 3.2s ease-in-out infinite alternate;
   }
-  @keyframes burn { from { background-position: 0 0; } to { background-position: 0 100%; } }
-  .tagline { font-size: clamp(1.15rem, 2.5vw, 1.6rem); margin: 1.5rem 0 .4rem; }
-  .sub { color: var(--dim); margin: 0 auto; max-width: 40rem; }
-  .cta { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-  .btn {
-    padding: .75rem 1.4rem; border-radius: 10px; text-decoration: none; font-weight: 600;
-    border: 1px solid var(--line); color: var(--text); background: var(--panel);
-  }
-  .btn.hot { background: linear-gradient(135deg, var(--fire3), var(--fire2)); border: 0; color: #1a0500; }
-  .btn.hot:hover { color: #000; filter: brightness(1.1); }
-  .btn.off { opacity: .55; cursor: not-allowed; }
-  main { max-width: 64rem; margin: 0 auto; padding: 0 clamp(1rem, 5vw, 2rem) 4rem; }
-  section { margin: 4rem 0; }
-  h2 { font-size: 1.6rem; margin: 0 0 1rem; }
-  h2::before { content: "▸ "; color: var(--fire3); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.4rem; }
-  .card h3 { margin: 0 0 .4rem; color: var(--fire1); font-size: 1.1rem; }
-  .card p { margin: 0; color: var(--dim); }
-  .status { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
-  .status li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1.1rem; display: flex; gap: .9rem; align-items: baseline; }
-  .tag { font: 600 .75rem/1 ui-monospace, monospace; padding: .35rem .55rem; border-radius: 6px; white-space: nowrap; }
-  .done { background: #1f3a12; color: #a8f07a; }
-  .wip { background: #4a2600; color: #ffc46b; }
-  .todo { background: #2b1a16; color: var(--dim); }
-  .status small { color: var(--dim); display: block; }
-  code, pre.term { font-family: ui-monospace, "DejaVu Sans Mono", monospace; }
-  pre.term { background: #050100; border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; overflow-x: auto; color: #ffcf9a; font-size: .9rem; }
-  footer { border-top: 1px solid var(--line); color: var(--dim); font-size: .9rem; padding: 2rem clamp(1rem, 5vw, 4rem); text-align: center; }
-  footer p { margin: .3rem 0; }
-  @media (prefers-reduced-motion: reduce) { .logo { animation: none; } #embers { display: none; } }
+  @keyframes flicker { from { background-position: 0 0; } to { background-position: 0 100%; } }
+  @media (prefers-reduced-motion: reduce) { .logo { animation: none; } }
+  .menu { border-top: 1px solid #3b2016; border-bottom: 1px solid #3b2016; padding: .4rem 0; margin-bottom: 2rem; }
+  .menu a { margin-right: 1.2rem; }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; color: #ffae42; margin: 2.2rem 0 .6rem; }
+  p { margin: .6rem 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .95em; }
+  td { padding: .3rem .6rem .3rem 0; vertical-align: top; border-bottom: 1px dotted #3b2016; }
+  td:first-child { white-space: nowrap; width: 1%; }
+  .ok { color: #9be36d; } .wip { color: #ffbf47; } .no { color: #8a7a70; }
+  pre.cmd { background: #070302; border-left: 3px solid #ff5a1a; padding: .8rem 1rem; overflow-x: auto; }
+  .news dt { color: #b9a596; }
+  .news dd { margin: 0 0 .8rem 0; }
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #3b2016; color: #8a7a70; font-size: .85em; }
 </style>
 </head>
 <body>
-<canvas id="embers" aria-hidden="true"></canvas>
 
-<nav>
-  <a class="brand" href="#"><img src="favicon.png" alt="">OpenSun</a>
-  <a href="#about">About</a>
-  <a href="#status">Status</a>
-  <a href="#build">Build</a>
-  <a href="https://github.com/openSunOS">GitHub</a>
-</nav>
-
-<header>
 <pre class="logo" aria-label="OpenSun">                                        .M"""bgd
                                        ,MI    "Y
  ,pW"Wq.`7MMpdMAo.  .gP"Ya `7MMpMMMb.  `MMb.   `7MM  `7MM  `7MMpMMMb.
@@ -96,77 +51,56 @@ YA.   ,A9 MM   ,AP YM.    ,  MM    MM  Mb     dM MM    MM    MM    MM
  `Ybmd9'  MMbmmd'   `Mbmmd'.JMML  JMML.P"Ybmmd"  `Mbod"YML..JMML  JMML.
           MM
         .JMML.</pre>
-  <p class="tagline">An independent operating system, forged from illumos.</p>
-  <p class="sub">The illumos kernel and userland, built from source by our own pipeline and shipped under our own package publisher. Not a Linux distribution.</p>
-  <div class="cta">
-    <a class="btn hot" href="https://github.com/openSunOS">View on GitHub</a>
-    <span class="btn off" title="No release yet: the first ISO is still being built and tested">Download — coming soon</span>
-  </div>
-</header>
 
-<main>
-  <section id="about">
-    <h2>What is OpenSun?</h2>
-    <div class="grid">
-      <div class="card"><h3>illumos at the core</h3><p>The kernel, libc, ZFS, DTrace, zones and core userland come from illumos — the open descendant of the OpenSolaris code base.</p></div>
-      <div class="card"><h3>Built, not rebadged</h3><p>Every OpenSun system package is compiled from a pinned illumos-gate commit by our own nightly pipeline and published by the <code>opensun</code> IPS publisher.</p></div>
-      <div class="card"><h3>ZFS everywhere</h3><p>Root on ZFS with boot environments: upgrades are snapshots you can roll back from the boot menu.</p></div>
-      <div class="card"><h3>Open and reproducible</h3><p>Build scripts, manifests and branding live in the open. Each build records the exact upstream commits it was made from.</p></div>
-    </div>
-  </section>
+<div class="menu">
+  <a href="#about">about</a>
+  <a href="#status">status</a>
+  <a href="#news">news</a>
+  <a href="#build">build</a>
+  <a href="https://github.com/openSunOS">github</a>
+</div>
 
-  <section id="status">
-    <h2>Where we are</h2>
-    <ul class="status">
-      <li><span class="tag done">DONE</span><div>illumos compiles from source<small>Clean nightly build of illumos-gate e9ca1bbb (non-DEBUG), with no build, ABI or packaging errors.</small></div></li>
-      <li><span class="tag done">DONE</span><div>OpenSun package repository<small>559 packages under the <code>opensun</code> publisher, version 2026.1.0.0, content-verified.</small></div></li>
-      <li><span class="tag wip">IN PROGRESS</span><div>First installation ISO<small>Distribution Constructor image: OpenSun system packages + OpenIndiana userland.</small></div></li>
-      <li><span class="tag todo">NEXT</span><div>Boot, install and reboot testing<small>Automated QEMU/KVM install onto a clean disk, then boot without the ISO.</small></div></li>
-    </ul>
-  </section>
+<h2 id="about">About</h2>
+<p>OpenSun is an operating system built from illumos source. The kernel, libc,
+ZFS, DTrace, zones and the core userland are compiled by us from illumos-gate
+and published under our own IPS publisher, <code>opensun</code>. Third-party
+software (shells, editors, OpenSSH and so on) currently comes from the
+OpenIndiana package repository.</p>
+<p>It is not a Linux distribution, and it is not a renamed OpenIndiana ISO.</p>
+<p>The project is young. There is no release yet.</p>
 
-  <section id="build">
-    <h2>Build it yourself</h2>
-    <p>The build system drives an isolated illumos build VM from a Linux host. The repository is private while the first ISO is brought up; this section will link it when it opens.</p>
-<pre class="term">scripts/vm start            # boot the illumos build VM
-./native-build.sh start     # illumos nightly, detached and resumable
-scripts/repo all            # OpenSun IPS repository + depot
-scripts/iso build           # Distribution Constructor ISO
-scripts/testvm iso out/OpenSun_2026.1_x86.iso --fresh</pre>
-  </section>
-</main>
+<h2 id="status">Status</h2>
+<table>
+  <tr><td class="ok">[done]</td><td>illumos-gate builds cleanly (non-DEBUG, commit <code>e9ca1bbb</code>)</td></tr>
+  <tr><td class="ok">[done]</td><td>package repository: 559 packages, version 2026.1.0.0</td></tr>
+  <tr><td class="wip">[wip]</td><td>installation ISO via Distribution Constructor</td></tr>
+  <tr><td class="no">[todo]</td><td>install to disk and boot without the ISO, tested under QEMU/KVM</td></tr>
+  <tr><td class="no">[todo]</td><td>first public release</td></tr>
+</table>
+
+<h2 id="news">News</h2>
+<dl class="news">
+  <dt>2026-12-26</dt>
+  <dd>First clean build of illumos-gate and a verified <code>opensun</code>
+  package repository. Work on the install ISO has started.</dd>
+</dl>
+
+<h2 id="build">Building</h2>
+<p>The build runs inside an illumos build VM controlled from a Linux host.
+The build repository is private for now and will be opened with the first
+release.</p>
+<pre class="cmd">$ scripts/vm start
+$ ./native-build.sh start
+$ scripts/repo all
+$ scripts/iso build</pre>
 
 <footer>
-  <p>OpenSun is built on <a href="https://illumos.org">illumos</a>, licensed under the <a href="https://illumos.org/license/CDDL">CDDL</a> and other open source licenses; all upstream copyright notices are preserved.</p>
-  <p>OpenSun is an independent project, not affiliated with Oracle Corporation, the former Sun Microsystems, the illumos project or OpenIndiana.</p>
+<p>OpenSun is built on <a href="https://illumos.org">illumos</a>, which is
+distributed under the CDDL and other open source licenses. Upstream copyright
+notices are kept intact.</p>
+<p>OpenSun is an independent project and is not affiliated with Oracle,
+Sun Microsystems, the illumos project or OpenIndiana.</p>
 </footer>
 
-<script>
-// Rising embers. Disabled when the user prefers reduced motion (CSS hides the canvas).
-(() => {
-  const c = document.getElementById('embers');
-  if (!c || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const g = c.getContext('2d');
-  let w, h, parts = [];
-  const resize = () => { w = c.width = innerWidth * devicePixelRatio; h = c.height = innerHeight * devicePixelRatio; };
-  addEventListener('resize', resize); resize();
-  const spawn = () => ({ x: Math.random() * w, y: h + 10, r: (Math.random() * 2 + .6) * devicePixelRatio,
-    vy: (Math.random() * .7 + .3) * devicePixelRatio, vx: (Math.random() - .5) * .3 * devicePixelRatio,
-    life: 1, fade: Math.random() * .003 + .0015, hue: 15 + Math.random() * 30 });
-  for (let i = 0; i < 70; i++) { const p = spawn(); p.y = Math.random() * h; parts.push(p); }
-  const tick = () => {
-    g.clearRect(0, 0, w, h);
-    for (const p of parts) {
-      p.y -= p.vy; p.x += p.vx + Math.sin(p.y / 60) * .2; p.life -= p.fade;
-      if (p.life <= 0 || p.y < -10) Object.assign(p, spawn());
-      g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283);
-      g.fillStyle = `hsla(${p.hue},100%,60%,${p.life * .8})`; g.shadowBlur = 8 * devicePixelRatio;
-      g.shadowColor = `hsla(${p.hue},100%,50%,1)`; g.fill();
-    }
-    requestAnimationFrame(tick);
-  };
-  tick();
-})();
-</script>
 </body>
 </html>
