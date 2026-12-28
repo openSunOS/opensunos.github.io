@@ -50,8 +50,12 @@ it at the package repository on GitHub Pages and update, as root
 <h2>The desktop</h2>
 <p>The ISO installs a text system. To add the COSMIC desktop and the
 graphical login:</p>
-<pre class="cmd"># pkg install desktop/opensun/session 'desktop/cosmic/*'
+<pre class="cmd"># pkg install desktop/opensun/session 'desktop/cosmic/*' driver/opensun/bochs-drm
 # reboot</pre>
+<p class="note">The desktop needs a graphics (KMS) driver, and so far OpenSun has
+one: <code>bochs-drm</code>, for the standard VGA device of QEMU/KVM
+(<code>-vga std</code>). Drivers for real graphics cards are not ported yet,
+so on real hardware OpenSun runs as a text system for now.</p>
 <p>The login service is enabled when the package is installed, so the login
 screen comes up on the next boot.</p>
 
