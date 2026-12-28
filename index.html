@@ -4,44 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenSun</title>
-<meta name="description" content="OpenSun is an operating system built from illumos source.">
+<meta name="description" content="OpenSun is an operating system built from illumos source, with the COSMIC desktop on Wayland.">
+<meta property="og:title" content="OpenSun">
+<meta property="og:description" content="OpenSun is an operating system built from illumos source, with the COSMIC desktop on Wayland.">
+<meta property="og:image" content="https://opensunos.github.io/img/desktop.webp">
 <link rel="icon" href="icon-512.png" sizes="512x512">
 <link rel="icon" href="favicon.png" sizes="32x32">
-<style>
-  body {
-    margin: 0 auto; max-width: 46rem; padding: 2rem 1.25rem 4rem;
-    background: #110805; color: #e8dccf;
-    font: 16px/1.55 "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
-  }
-  a { color: #ff8c2a; }
-  a:visited { color: #d9732a; }
-  a:hover { color: #ffc14d; }
-  .logo {
-    margin: 1rem 0 .5rem; overflow-x: auto;
-    font: bold clamp(6px, 1.6vw, 13px)/1.15 "DejaVu Sans Mono", ui-monospace, monospace;
-    background: linear-gradient(180deg, #ffd24a 0%, #ff8a00 45%, #ff3b00 75%, #a81a00 100%);
-    background-size: 100% 220%;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: flicker 3.2s ease-in-out infinite alternate;
-  }
-  @keyframes flicker { from { background-position: 0 0; } to { background-position: 0 100%; } }
-  @media (prefers-reduced-motion: reduce) { .logo { animation: none; } }
-  .menu { border-top: 1px solid #3b2016; border-bottom: 1px solid #3b2016; padding: .4rem 0; margin-bottom: 2rem; }
-  .menu a { margin-right: 1.2rem; }
-  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; color: #ffae42; margin: 2.2rem 0 .6rem; }
-  p { margin: .6rem 0; }
-  table { border-collapse: collapse; width: 100%; font-size: .95em; }
-  td { padding: .3rem .6rem .3rem 0; vertical-align: top; border-bottom: 1px dotted #3b2016; }
-  td:first-child { white-space: nowrap; width: 1%; }
-  .ok { color: #9be36d; } .wip { color: #ffbf47; } .no { color: #8a7a70; }
-  pre.cmd { background: #070302; border-left: 3px solid #ff5a1a; padding: .8rem 1rem; overflow-x: auto; }
-  .news dt { color: #b9a596; }
-  .news dd { margin: 0 0 .8rem 0; }
-  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #3b2016; color: #8a7a70; font-size: .85em; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<header class="top">
+  <a class="brand" href="index.html"><img src="favicon.png" alt="">OpenSun</a>
+</header>
+<nav class="tabs" aria-label="Site">
+  <a href="index.html" aria-current="page">Home</a>
+  <a href="screenshots.html">Screenshots</a>
+  <a href="features.html">Features</a>
+  <a href="install.html">Install</a>
+  <a href="news.html">News</a>
+  <a href="build.html">Build</a>
+  <a class="ext" href="https://github.com/openSunOS">GitHub ↗</a>
+</nav>
+
+<main>
 <pre class="logo" aria-label="OpenSun">                                        .M"""bgd
                                        ,MI    "Y
  ,pW"Wq.`7MMpdMAo.  .gP"Ya `7MMpMMMb.  `MMb.   `7MM  `7MM  `7MMpMMMb.
@@ -51,73 +37,35 @@ YA.   ,A9 MM   ,AP YM.    ,  MM    MM  Mb     dM MM    MM    MM    MM
  `Ybmd9'  MMbmmd'   `Mbmmd'.JMML  JMML.P"Ybmmd"  `Mbod"YML..JMML  JMML.
           MM
         .JMML.</pre>
+<p class="tagline">An operating system built from illumos source, with a modern Wayland desktop.</p>
 
-<div class="menu">
-  <a href="#about">about</a>
-  <a href="#status">status</a>
-  <a href="#news">news</a>
-  <a href="#build">build</a>
-  <a href="#install">packages</a>
-  <a href="https://github.com/openSunOS">github</a>
+<a class="button primary" href="screenshots.html">See screenshots</a>
+<a class="button" href="install.html">Install</a>
+<a class="button" href="https://github.com/openSunOS/opensun-build">Source</a>
+
+<div class="hero">
+  <a href="img/desktop.webp"><img src="img/desktop.webp" width="1280" height="800" alt="The OpenSun desktop: COSMIC with a terminal running fastfetch, which shows OpenSun 2026.1 and the sun logo"></a>
 </div>
 
-<h2 id="about">About</h2>
-<p>OpenSun is an operating system built from illumos source. The kernel, libc,
-ZFS, DTrace, zones and the core userland are compiled by us from illumos-gate
-and published under our own IPS publisher, <code>opensun</code>. Third-party
-software (shells, editors, OpenSSH and so on) currently comes from the
-OpenIndiana package repository.</p>
-<p>It is not a Linux distribution, and it is not a renamed OpenIndiana ISO.</p>
-<p>The project is young. There is no release yet.</p>
+<div class="cards">
+  <div class="card"><h3>illumos inside</h3><p>Kernel, libc, ZFS, DTrace, zones and SMF, compiled by us from illumos-gate and published under our own <code>opensun</code> package publisher.</p></div>
+  <div class="card"><h3>COSMIC desktop</h3><p>The COSMIC compositor, panel, launcher and apps run natively on Wayland, with Mesa, libinput, PipeWire and Xwayland for X11 apps.</p></div>
+  <div class="card"><h3>Graphical login</h3><p>greetd and cosmic-greeter at boot, a real lock screen, and a logind-compatible service so lock, restart and power off just work.</p></div>
+  <div class="card"><h3>See it boot</h3><p>The boot view shows each SMF service as it comes up, what it is waiting for, and how long the boot took.</p></div>
+</div>
 
-<h2 id="status">Status</h2>
-<table>
-  <tr><td class="ok">[done]</td><td>illumos-gate builds cleanly (non-DEBUG, commit <code>e9ca1bbb</code>)</td></tr>
-  <tr><td class="ok">[done]</td><td>package repository: 599 packages, version 2026.1.0.0, served from <a href="https://opensunos.github.io/pkg-repo/">GitHub Pages</a></td></tr>
-  <tr><td class="ok">[done]</td><td>installation ISO (text installer, BIOS and UEFI); installs to disk and boots on its own, tested under QEMU/KVM</td></tr>
-  <tr><td class="ok">[done]</td><td>COSMIC desktop on Wayland (cosmic-comp, Mesa, libinput, PipeWire, Xwayland)</td></tr>
-  <tr><td class="ok">[done]</td><td>graphical login (greetd + cosmic-greeter), lock screen, power menu</td></tr>
-  <tr><td class="ok">[done]</td><td>boot view: SMF progress on the console while the system starts</td></tr>
-  <tr><td class="wip">[wip]</td><td>live desktop ISO with a graphical installer</td></tr>
-  <tr><td class="no">[todo]</td><td>first public release</td></tr>
-</table>
-
-<h2 id="news">News</h2>
-<dl class="news">
-  <dt>2026-12-28</dt>
-  <dd>Graphical login and a working lock screen. New <code>opensun-logind</code>
-  provides the logind D-Bus API that desktops expect, so locking, restart and
-  power off work from COSMIC. A boot view shows services starting on the
-  console. New ISO with fixes to <code>poll(2)</code> and event ports.</dd>
-  <dt>2026-12-27</dt>
-  <dd>The COSMIC desktop runs on OpenSun: Wayland compositor, panel, apps,
-  terminal and X11 apps through Xwayland. The installer ISO installs a system
-  that boots from disk.</dd>
-  <dt>2026-12-26</dt>
-  <dd>First clean build of illumos-gate and a verified <code>opensun</code>
-  package repository. Work on the install ISO has started.</dd>
-</dl>
-
-<h2 id="build">Building</h2>
-<p>The build runs inside an illumos build VM controlled from a Linux host.
-The build system is at
-<a href="https://github.com/openSunOS/opensun-build">openSunOS/opensun-build</a>.</p>
-<pre class="cmd">$ scripts/vm start
-$ ./native-build.sh start
-$ scripts/repo all
-$ scripts/iso build</pre>
-
-<h2 id="install">Getting the packages</h2>
-<p>On an installed OpenSun system, as root (<code>su -</code>):</p>
-<pre class="cmd"># pkg set-publisher -O https://opensunos.github.io/pkg-repo/ opensun
-# pkg update</pre>
+<p>OpenSun is not a Linux distribution, and it is not a renamed OpenIndiana.
+The project is young: there is no release yet, but the installer works and
+the desktop is usable. Follow along on the <a href="news.html">news</a> page.</p>
+</main>
 
 <footer>
 <p>OpenSun is built on <a href="https://illumos.org">illumos</a>, which is
 distributed under the CDDL and other open source licenses. Upstream copyright
-notices are kept intact.</p>
+notices are kept intact. The desktop is <a href="https://system76.com/cosmic">COSMIC</a>
+by System76. Wallpaper: the Sun, from NASA's Solar Dynamics Observatory.</p>
 <p>OpenSun is an independent project and is not affiliated with Oracle,
-Sun Microsystems, the illumos project or OpenIndiana.</p>
+Sun Microsystems, System76, the illumos project or OpenIndiana.</p>
 </footer>
 
 </body>

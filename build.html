@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build · OpenSun</title>
+<meta name="description" content="How OpenSun is built.">
+<meta property="og:title" content="Build · OpenSun">
+<meta property="og:description" content="How OpenSun is built.">
+<meta property="og:image" content="https://opensunos.github.io/img/desktop.webp">
+<link rel="icon" href="icon-512.png" sizes="512x512">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html"><img src="favicon.png" alt="">OpenSun</a>
+</header>
+<nav class="tabs" aria-label="Site">
+  <a href="index.html">Home</a>
+  <a href="screenshots.html">Screenshots</a>
+  <a href="features.html">Features</a>
+  <a href="install.html">Install</a>
+  <a href="news.html">News</a>
+  <a href="build.html" aria-current="page">Build</a>
+  <a class="ext" href="https://github.com/openSunOS">GitHub ↗</a>
+</nav>
+
+<main>
+<h1>Build</h1>
+<p>OpenSun builds inside an illumos build VM, controlled from a Linux host.
+The build system is at
+<a href="https://github.com/openSunOS/opensun-build">openSunOS/opensun-build</a>.</p>
+
+<h2>Steps</h2>
+<pre class="cmd">$ scripts/vm start              # the illumos build VM
+$ ./native-build.sh start       # build illumos-gate (nightly)
+$ scripts/repo build            # IPS repository from the gate and userland
+$ scripts/userland build NAME   # third-party software, e.g. cosmic-comp
+$ scripts/iso build             # installation ISO (Distribution Constructor)</pre>
+
+<h2>What is in the tree</h2>
+<table>
+  <tr><td><code>patches/gate</code></td><td>OpenSun changes to illumos-gate</td></tr>
+  <tr><td><code>userland/</code></td><td>a recipe per third-party package (COSMIC, Mesa, Wayland, PipeWire ...)</td></tr>
+  <tr><td><code>patches/</code></td><td>illumos ports of upstream software and Rust crates</td></tr>
+  <tr><td><code>apps/</code></td><td>OpenSun's own programs: logind, boot view, PAM helper, session</td></tr>
+  <tr><td><code>branding/</code></td><td>release name, logos, fastfetch art</td></tr>
+  <tr><td><code>dc/</code></td><td>the ISO manifest</td></tr>
+</table>
+</main>
+
+<footer>
+<p>OpenSun is built on <a href="https://illumos.org">illumos</a>, which is
+distributed under the CDDL and other open source licenses. Upstream copyright
+notices are kept intact. The desktop is <a href="https://system76.com/cosmic">COSMIC</a>
+by System76. Wallpaper: the Sun, from NASA's Solar Dynamics Observatory.</p>
+<p>OpenSun is an independent project and is not affiliated with Oracle,
+Sun Microsystems, System76, the illumos project or OpenIndiana.</p>
+</footer>
+
+</body>
+</html>

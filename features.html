@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features · OpenSun</title>
+<meta name="description" content="What works in OpenSun today, and what is next.">
+<meta property="og:title" content="Features · OpenSun">
+<meta property="og:description" content="What works in OpenSun today, and what is next.">
+<meta property="og:image" content="https://opensunos.github.io/img/desktop.webp">
+<link rel="icon" href="icon-512.png" sizes="512x512">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html"><img src="favicon.png" alt="">OpenSun</a>
+</header>
+<nav class="tabs" aria-label="Site">
+  <a href="index.html">Home</a>
+  <a href="screenshots.html">Screenshots</a>
+  <a href="features.html" aria-current="page">Features</a>
+  <a href="install.html">Install</a>
+  <a href="news.html">News</a>
+  <a href="build.html">Build</a>
+  <a class="ext" href="https://github.com/openSunOS">GitHub ↗</a>
+</nav>
+
+<main>
+<h1>Features</h1>
+
+<h2>System</h2>
+<table>
+  <tr><td class="ok">[done]</td><td>illumos-gate built from source (non-DEBUG), with OpenSun patches for <code>poll(2)</code> and event ports</td></tr>
+  <tr><td class="ok">[done]</td><td>ZFS root with boot environments, SMF, DTrace, zones</td></tr>
+  <tr><td class="ok">[done]</td><td>package repository: about 600 packages under the <code>opensun</code> publisher, served from GitHub Pages; updates with <code>pkg update</code></td></tr>
+  <tr><td class="ok">[done]</td><td>installation ISO with a text installer (BIOS and UEFI); installs to disk and boots on its own</td></tr>
+  <tr><td class="ok">[done]</td><td>boot view: live SMF progress on the console, and <code>opensun-boot --replay</code> to see where the time went</td></tr>
+</table>
+
+<h2>Desktop</h2>
+<table>
+  <tr><td class="ok">[done]</td><td>COSMIC: compositor, panel, dock, App Library, launcher, notifications, settings</td></tr>
+  <tr><td class="ok">[done]</td><td>COSMIC apps: Terminal, Files, Text Editor</td></tr>
+  <tr><td class="ok">[done]</td><td>Wayland, Mesa (llvmpipe and virtual GPUs), libinput, seatd, PipeWire</td></tr>
+  <tr><td class="ok">[done]</td><td>Xwayland for X11 apps</td></tr>
+  <tr><td class="ok">[done]</td><td>graphical login (greetd + cosmic-greeter) and lock screen</td></tr>
+  <tr><td class="ok">[done]</td><td><code>opensun-logind</code>: the logind D-Bus API on illumos, for lock, restart and power off</td></tr>
+</table>
+
+<h2>Next</h2>
+<table>
+  <tr><td class="wip">[wip]</td><td>live desktop ISO with a graphical installer</td></tr>
+  <tr><td class="no">[todo]</td><td>sound devices for PipeWire</td></tr>
+  <tr><td class="no">[todo]</td><td>suspend</td></tr>
+  <tr><td class="no">[todo]</td><td>testing on real hardware</td></tr>
+  <tr><td class="no">[todo]</td><td>first public release</td></tr>
+</table>
+
+<h2>Built by OpenSun</h2>
+<table>
+  <tr><td><code>opensun-logind</code></td><td>logind D-Bus API (<code>org.freedesktop.login1</code>) and <code>loginctl</code> for illumos</td></tr>
+  <tr><td><code>opensun-boot</code></td><td>boot progress view and boot-time report from SMF</td></tr>
+  <tr><td><code>pam-opensun-chkpwd</code></td><td>PAM module and helper so a screen locker can check your password without root</td></tr>
+  <tr><td><a href="https://github.com/openSunOS/libudev-opensun"><code>libudev-opensun</code></a></td><td>the libudev C API for illumos, used by Wayland, Mesa, PipeWire and SDL</td></tr>
+</table>
+</main>
+
+<footer>
+<p>OpenSun is built on <a href="https://illumos.org">illumos</a>, which is
+distributed under the CDDL and other open source licenses. Upstream copyright
+notices are kept intact. The desktop is <a href="https://system76.com/cosmic">COSMIC</a>
+by System76. Wallpaper: the Sun, from NASA's Solar Dynamics Observatory.</p>
+<p>OpenSun is an independent project and is not affiliated with Oracle,
+Sun Microsystems, System76, the illumos project or OpenIndiana.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install · OpenSun</title>
+<meta name="description" content="How to install OpenSun and get its packages.">
+<meta property="og:title" content="Install · OpenSun">
+<meta property="og:description" content="How to install OpenSun and get its packages.">
+<meta property="og:image" content="https://opensunos.github.io/img/desktop.webp">
+<link rel="icon" href="icon-512.png" sizes="512x512">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html"><img src="favicon.png" alt="">OpenSun</a>
+</header>
+<nav class="tabs" aria-label="Site">
+  <a href="index.html">Home</a>
+  <a href="screenshots.html">Screenshots</a>
+  <a href="features.html">Features</a>
+  <a href="install.html" aria-current="page">Install</a>
+  <a href="news.html">News</a>
+  <a href="build.html">Build</a>
+  <a class="ext" href="https://github.com/openSunOS">GitHub ↗</a>
+</nav>
+
+<main>
+<h1>Install</h1>
+
+<p class="note">There is no public release yet, so there is no ISO to download.
+The ISO builds and installs, and it will be published with the first release.
+Until then you can <a href="build.html">build it yourself</a>.</p>
+
+<h2>Installing from the ISO</h2>
+<p>Boot the ISO (BIOS or UEFI, at least 4 GB of RAM and a 20 GB disk), choose
+<b>Install OpenSun</b>, and follow the text installer: disk, computer name,
+network, time zone, root password and your user account. It creates a ZFS
+root pool with a boot environment named <code>opensun</code>.</p>
+
+<h2>Getting the packages</h2>
+<p>An installed system already uses the <code>opensun</code> publisher. To point
+it at the package repository on GitHub Pages and update, as root
+(<code>su -</code>):</p>
+<pre class="cmd"># pkg set-publisher -O https://opensunos.github.io/pkg-repo/ opensun
+# pkg update</pre>
+
+<h2>The desktop</h2>
+<p>The ISO installs a text system. To add the COSMIC desktop and the
+graphical login:</p>
+<pre class="cmd"># pkg install desktop/opensun/session 'desktop/cosmic/*'
+# reboot</pre>
+<p>The login service is enabled when the package is installed, so the login
+screen comes up on the next boot.</p>
+
+<h2>Finding packages</h2>
+<p>Browse and request packages at the
+<a href="https://opensunos.github.io/packages/">package index</a>.</p>
+</main>
+
+<footer>
+<p>OpenSun is built on <a href="https://illumos.org">illumos</a>, which is
+distributed under the CDDL and other open source licenses. Upstream copyright
+notices are kept intact. The desktop is <a href="https://system76.com/cosmic">COSMIC</a>
+by System76. Wallpaper: the Sun, from NASA's Solar Dynamics Observatory.</p>
+<p>OpenSun is an independent project and is not affiliated with Oracle,
+Sun Microsystems, System76, the illumos project or OpenIndiana.</p>
+</footer>
+
+</body>
+</html>

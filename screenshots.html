@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screenshots · OpenSun</title>
+<meta name="description" content="Screenshots of OpenSun: the COSMIC desktop, login and lock screens, boot view and installer.">
+<meta property="og:title" content="Screenshots · OpenSun">
+<meta property="og:description" content="Screenshots of OpenSun: the COSMIC desktop, login and lock screens, boot view and installer.">
+<meta property="og:image" content="https://opensunos.github.io/img/desktop.webp">
+<link rel="icon" href="icon-512.png" sizes="512x512">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html"><img src="favicon.png" alt="">OpenSun</a>
+</header>
+<nav class="tabs" aria-label="Site">
+  <a href="index.html">Home</a>
+  <a href="screenshots.html" aria-current="page">Screenshots</a>
+  <a href="features.html">Features</a>
+  <a href="install.html">Install</a>
+  <a href="news.html">News</a>
+  <a href="build.html">Build</a>
+  <a class="ext" href="https://github.com/openSunOS">GitHub ↗</a>
+</nav>
+
+<main>
+<h1>Screenshots</h1>
+<p>All taken on OpenSun 2026.1 running in QEMU/KVM, with software rendering. Click a picture for the full size.</p>
+
+<h2>Desktop</h2>
+<div class="gallery">
+  <figure class="shot">
+    <a href="img/desktop.webp"><img src="img/desktop-thumb.webp" width="640" height="400" loading="lazy" alt="Desktop."></a>
+    <figcaption><b>Desktop.</b> COSMIC on Wayland, with COSMIC Terminal running fastfetch.</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="img/app-library.webp"><img src="img/app-library-thumb.webp" width="640" height="400" loading="lazy" alt="App Library."></a>
+    <figcaption><b>App Library.</b> Search and launch apps; Files, Settings, Terminal and Text Editor.</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="img/power-menu.webp"><img src="img/power-menu-thumb.webp" width="640" height="400" loading="lazy" alt="Power menu."></a>
+    <figcaption><b>Power menu.</b> Lock, log out, restart and power off, backed by opensun-logind.</figcaption>
+  </figure>
+</div>
+
+<h2>Login</h2>
+<div class="gallery">
+  <figure class="shot">
+    <a href="img/login.webp"><img src="img/login-thumb.webp" width="640" height="400" loading="lazy" alt="Login screen."></a>
+    <figcaption><b>Login screen.</b> greetd with cosmic-greeter, started by SMF at boot.</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="img/lock.webp"><img src="img/lock-thumb.webp" width="640" height="400" loading="lazy" alt="Lock screen."></a>
+    <figcaption><b>Lock screen.</b> Super+Escape or the power menu locks the session.</figcaption>
+  </figure>
+</div>
+
+<h2>Boot and install</h2>
+<div class="gallery">
+  <figure class="shot">
+    <a href="img/loader.webp"><img src="img/loader-thumb.webp" width="640" height="400" loading="lazy" alt="Boot loader."></a>
+    <figcaption><b>Boot loader.</b> The OpenSun loader menu.</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="img/boot-view.webp"><img src="img/boot-view-thumb.webp" width="640" height="400" loading="lazy" alt="Boot view."></a>
+    <figcaption><b>Boot view.</b> SMF services starting, with timings, on the console.</figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="img/installer.webp"><img src="img/installer-thumb.webp" width="640" height="400" loading="lazy" alt="Installer."></a>
+    <figcaption><b>Installer.</b> The text installer: ZFS root pool, boot environment, user account.</figcaption>
+  </figure>
+</div>
+</main>
+
+<footer>
+<p>OpenSun is built on <a href="https://illumos.org">illumos</a>, which is
+distributed under the CDDL and other open source licenses. Upstream copyright
+notices are kept intact. The desktop is <a href="https://system76.com/cosmic">COSMIC</a>
+by System76. Wallpaper: the Sun, from NASA's Solar Dynamics Observatory.</p>
+<p>OpenSun is an independent project and is not affiliated with Oracle,
+Sun Microsystems, System76, the illumos project or OpenIndiana.</p>
+</footer>
+
+</body>
+</html>

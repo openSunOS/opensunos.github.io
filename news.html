@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News · OpenSun</title>
+<meta name="description" content="OpenSun project news.">
+<meta property="og:title" content="News · OpenSun">
+<meta property="og:description" content="OpenSun project news.">
+<meta property="og:image" content="https://opensunos.github.io/img/desktop.webp">
+<link rel="icon" href="icon-512.png" sizes="512x512">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html"><img src="favicon.png" alt="">OpenSun</a>
+</header>
+<nav class="tabs" aria-label="Site">
+  <a href="index.html">Home</a>
+  <a href="screenshots.html">Screenshots</a>
+  <a href="features.html">Features</a>
+  <a href="install.html">Install</a>
+  <a href="news.html" aria-current="page">News</a>
+  <a href="build.html">Build</a>
+  <a class="ext" href="https://github.com/openSunOS">GitHub ↗</a>
+</nav>
+
+<main>
+<h1>News</h1>
+<dl class="news">
+  <dt>2026-12-28 · Login, lock screen and logind</dt>
+  <dd>The graphical login runs from boot, and the lock screen works.
+  The new <code>opensun-logind</code> provides the logind D-Bus API that
+  desktops expect, so lock, restart and power off work from the COSMIC power
+  menu. A boot view shows services starting on the console. Fixes for a
+  session crash and for Xwayland using a full CPU when idle. New ISO with
+  fixes to <code>poll(2)</code> and event ports.</dd>
+
+  <dt>2026-12-27 · COSMIC runs</dt>
+  <dd>The COSMIC desktop runs on OpenSun: Wayland compositor, panel, dock,
+  apps and terminal, and X11 apps through Xwayland. Packages are now served
+  from GitHub Pages, so installed systems update with <code>pkg update</code>.</dd>
+
+  <dt>2026-12-26 · Installer and first build</dt>
+  <dd>First clean build of illumos-gate and a verified <code>opensun</code>
+  package repository. The installer ISO installs a system that boots from
+  disk.</dd>
+</dl>
+</main>
+
+<footer>
+<p>OpenSun is built on <a href="https://illumos.org">illumos</a>, which is
+distributed under the CDDL and other open source licenses. Upstream copyright
+notices are kept intact. The desktop is <a href="https://system76.com/cosmic">COSMIC</a>
+by System76. Wallpaper: the Sun, from NASA's Solar Dynamics Observatory.</p>
+<p>OpenSun is an independent project and is not affiliated with Oracle,
+Sun Microsystems, System76, the illumos project or OpenIndiana.</p>
+</footer>
+
+</body>
+</html>
